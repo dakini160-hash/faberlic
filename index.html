@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Елизавета Рубцова — Ваш личный гид в мире красоты Faberlic</title>
+    <style>
+        :root {
+            --bg-cream: #fcf8f7;
+            --bg-card: #ffffff;
+            --accent-rose: #c86d7e;
+            --accent-rose-dark: #a95263;
+            --accent-soft: #f6e6e9;
+            --text-dark: #2d2426;
+            --text-muted: #6c5e61;
+            --border-soft: #eddce0;
+            --shadow: 0 10px 30px rgba(169, 82, 99, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 20px 0;
+            background: rgba(252, 248, 247, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-rose-dark);
+            text-decoration: none;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-rose), var(--accent-rose-dark));
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(200, 109, 126, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(200, 109, 126, 0.4);
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--accent-rose-dark);
+            border: 1.5px solid var(--accent-rose);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-soft);
+        }
+
+        .btn-sm {
+            padding: 10px 20px;
+            font-size: 13px;
+        }
+
+        .hero {
+            padding: 60px 0 50px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: var(--accent-rose-dark);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(32px, 5vw, 50px);
+            line-height: 1.15;
+            color: var(--text-dark);
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 30px;
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .section {
+            padding: 50px 0;
+        }
+
+        .section-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(26px, 4vw, 36px);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 580px;
+            margin: 0 auto 36px;
+            font-size: 15px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
+            padding: 28px 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .card-icon {
+            font-size: 30px;
+            margin-bottom: 14px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .card p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-rose-dark);
+            background: var(--accent-soft);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+
+        .product-art {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .contacts-box {
+            background: #fff;
+            border: 1px solid var(--border-soft);
+            border-radius: 24px;
+            padding: 40px 28px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 18px;
+            border-radius: 14px;
+            background: var(--bg-cream);
+            border: 1px solid var(--border-soft);
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .social-link:hover {
+            background: var(--accent-soft);
+            border-color: var(--accent-rose);
+            transform: translateY(-2px);
+        }
+
+        .social-sub {
+            display: block;
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .social-text {
+            text-align: left;
+        }
+
+        footer {
+            padding: 30px 0 40px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border-soft);
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            .header-inner {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <a href="#" class="logo">Елизавета Рубцова • Faberlic</a>
+        <a href="https://faberlic.com/register?sponsornumber=746516796" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Оформить скидку 20%</a>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container">
+            <span class="badge">Личный бьюти-гид и честные обзоры</span>
+            <h1>Рецепт вашей красоты и сияния в любое время года</h1>
+            <p>Привет! Я Елизавета. Делюсь только тем, что проверила на себе: рабочие средства Faberlic для ухода за кожей и волосами, уютные находки для дома и выгодные акции каталога.</p>
+            <div class="hero-actions">
+                <a href="https://faberlic.com/register?sponsornumber=746516796" target="_blank" rel="noopener" class="btn btn-primary">Получить скидку от 20% в Faberlic</a>
+                <a href="#contacts" class="btn btn-outline">Задать вопрос лично</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Почему выгодно оформлять заказ по моей ссылке</h2>
+            <p class="section-subtitle">Прямой доступ к личному кабинету производителя без переплат и посредников</p>
+            <div class="grid-3">
+                <div class="card">
+                    <span class="card-icon">🎁</span>
+                    <h3>Скидка от 20% сразу</h3>
+                    <p>После бесплатной регистрации по официальной ссылке цены в каталоге автоматически снижаются на 20–26% на весь ассортимент.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">✨</span>
+                    <h3>Подарки за заказы</h3>
+                    <p>Новым покупателям компания дарит популярные наборы косметики и парфюмерии уже со вторым заказом.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🌿</span>
+                    <h3>Личный подбор ухода</h3>
+                    <p>Не нужно гадать по картинкам — я подскажу проверенные средства под ваш тип кожи, волос и бюджет.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Мои проверенные фавориты</h2>
+            <p class="section-subtitle">Средства, которые действительно работают и заслужили место на моей полочке</p>
+            <div class="grid-3">
+                <div class="card product-card">
+                    <div>
+                        <span class="product-tag">Хит лимитированной серии</span>
+                        <h3>Омолаживающая сыворотка Magic Galaxy</h3>
+                        <span class="product-art">Артикул: 14024</span>
+                        <p>Флакон в виде карманных часов с пептидами и ниацинамидом. Мягко расслабляет мимику, разглаживает мелкие заломы и дарит коже фарфоровое сияние.</p>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <a href="https://faberlic.com/register?sponsornumber=746516796" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="width: 100%;">Заказать со скидкой 20%</a>
+                    </div>
+                </div>
+
+                <div class="card product-card">
+                    <div>
+                        <span class="product-tag">Спасение для волос</span>
+                        <h3>Шампунь Expert Extra Force с церамидами</h3>
+                        <span class="product-art">Серия Expert • Интенсивное укрепление</span>
+                        <p>Мгновенно успокаивает чувствительную или пересушенную кожу головы, восстанавливает защитный барьер и возвращает волосам живой блеск.</p>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <a href="https://faberlic.com/register?sponsornumber=746516796" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="width: 100%;">Заказать со скидкой 20%</a>
+                    </div>
+                </div>
+
+                <div class="card product-card">
+                    <div>
+                        <span class="product-tag">Весь ассортимент</span>
+                        <h3>Актуальный каталог Faberlic онлайн</h3>
+                        <span class="product-art">Более 5 000 товаров для красоты и дома</span>
+                        <p>Уходовая и декоративная косметика, парфюмерия, витамины, экологичная бытовая химия и одежда с доставкой в удобный пункт выдачи.</p>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <a href="https://faberlic.com/register?sponsornumber=746516796" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="width: 100%;">Открыть доступ со скидкой</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contacts">
+        <div class="container">
+            <div class="contacts-box">
+                <h2 class="section-title">Мои каналы и связь со мной</h2>
+                <p class="section-subtitle" style="margin-bottom: 10px;">Подписывайтесь на обзоры или пишите в любой удобный мессенджер — помогу оформить заказ и подобрать уход</p>
+
+                <div class="social-grid">
+                    <a href="https://t.me/VITA8267" target="_blank" rel="noopener" class="social-link">
+                        <span>✈️</span>
+                        <div class="social-text">
+                            Telegram лично
+                            <span class="social-sub">@VITA8267</span>
+                        </div>
+                    </a>
+
+                    <a href="https://t.me/chestniy_opyt68" target="_blank" rel="noopener" class="social-link">
+                        <span>🌿</span>
+                        <div class="social-text">
+                            Канал в Telegram
+                            <span class="social-sub">Мой честный опыт</span>
+                        </div>
+                    </a>
+
+                    <a href="https://max.ru/channel_recept_vesny" target="_blank" rel="noopener" class="social-link">
+                        <span>🌸</span>
+                        <div class="social-text">
+                            Канал в MAX
+                            <span class="social-sub">Рецепт твоей весны</span>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/79280384116" target="_blank" rel="noopener" class="social-link">
+                        <span>💬</span>
+                        <div class="social-text">
+                            WhatsApp
+                            <span class="social-sub">+7 928 038-41-16</span>
+                        </div>
+                    </a>
+
+                    <a href="https://vk.com/id171640157" target="_blank" rel="noopener" class="social-link">
+                        <span>💙</span>
+                        <div class="social-text">
+                            ВКонтакте
+                            <span class="social-sub">Личная страница</span>
+                        </div>
+                    </a>
+
+                    <a href="https://ok.ru/yelizaveta.rubtsova.taradakini" target="_blank" rel="noopener" class="social-link">
+                        <span>🧡</span>
+                        <div class="social-text">
+                            Одноклассники
+                            <span class="social-sub">Елизавета Рубцова</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Елизавета Рубцова • Официальный консультант Faberlic (№ 746516796)</p>
+        <p style="margin-top: 6px; font-size: 12px;">Регистрация бесплатная и ни к чему не обязывает — вы покупаете напрямую у производителя со скидкой.</p>
+    </div>
+</footer>
+
+</body>
+</html>
