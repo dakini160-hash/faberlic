@@ -1345,3 +1345,12 @@ summary:focus-visible {
   .contact-options > a:not(.contact-minor-link),
   .faq-list summary i { transition: none; }
 }
+.category-chips a {
+  text-decoration: none;
+}
+
+.category-chips a:hover span {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+}
+
